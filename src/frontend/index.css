@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Figtree (body font) ────────────────────────────────── */
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Bricolage Grotesque (display/heading font) ─────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* ── Core palette: warm cream + terracotta ── */
+    --background:   0.965 0.012 60;      /* warm cream */
+    --foreground:   0.28  0.04  45;      /* warm dark brown */
+
+    --card:         0.985 0.008 55;      /* off-white warm */
+    --card-foreground: 0.28 0.04 45;
+
+    --popover:      0.985 0.008 55;
+    --popover-foreground: 0.28 0.04 45;
+
+    --primary:      0.60  0.14  40;      /* terracotta/rose */
+    --primary-foreground: 0.985 0.008 55;
+
+    --secondary:    0.92  0.025 65;      /* warm sand */
+    --secondary-foreground: 0.40 0.06 45;
+
+    --muted:        0.93  0.018 60;      /* muted sand */
+    --muted-foreground: 0.52 0.04 50;
+
+    --accent:       0.90  0.05  70;      /* peach accent */
+    --accent-foreground: 0.30 0.06 45;
+
+    --destructive:  0.58  0.20  25;
+    --destructive-foreground: 0.985 0 0;
+
+    --border:       0.88  0.022 60;
+    --input:        0.90  0.018 60;
+    --ring:         0.60  0.14  40;
+
+    /* personality badge tokens — richer chroma for genuine pop */
+    --badge-friendly-bg:  0.92  0.16  88;   /* warm golden-yellow */
+    --badge-friendly-fg:  0.32  0.10  72;
+    --badge-shy-bg:       0.90  0.10 290;   /* soft violet-lavender */
+    --badge-shy-fg:       0.30  0.10 282;
+    --badge-playful-bg:   0.91  0.16  52;   /* vivid peach-orange */
+    --badge-playful-fg:   0.32  0.12  42;
+    --badge-grumpy-bg:    0.87  0.05 228;   /* steel blue-grey */
+    --badge-grumpy-fg:    0.30  0.06 222;
+    --badge-cuddly-bg:    0.90  0.11  12;   /* deep dusty rose */
+    --badge-cuddly-fg:    0.32  0.10  10;
+    --badge-aloof-bg:     0.89  0.09 148;   /* sage-eucalyptus */
+    --badge-aloof-fg:     0.30  0.09 148;
+    --badge-feisty-bg:    0.88  0.17  25;   /* coral-red */
+    --badge-feisty-fg:    0.28  0.12  18;
+    --badge-chill-bg:     0.89  0.13 217;   /* cerulean sky */
+    --badge-chill-fg:     0.28  0.10 220;
+
+    /* per-personality left-accent stripes on cards */
+    --accent-friendly:    0.78  0.18  88;
+    --accent-shy:         0.72  0.14 290;
+    --accent-playful:     0.75  0.18  52;
+    --accent-grumpy:      0.65  0.07 228;
+    --accent-cuddly:      0.72  0.14  12;
+    --accent-aloof:       0.70  0.12 148;
+    --accent-feisty:      0.68  0.19  25;
+    --accent-chill:       0.71  0.16 217;
+
+    /* chart / sidebar (kept from template) */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.965 0.012 60;
+    --sidebar-foreground: 0.28 0.04 45;
+    --sidebar-primary: 0.60 0.14 40;
+    --sidebar-primary-foreground: 0.985 0.008 55;
+    --sidebar-accent: 0.90 0.05 70;
+    --sidebar-accent-foreground: 0.30 0.06 45;
+    --sidebar-border: 0.88 0.022 60;
+    --sidebar-ring: 0.60 0.14 40;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Personality badge utility classes ──────────────────── */
+@layer utilities {
+  .badge-friendly {
+    background-color: oklch(var(--badge-friendly-bg));
+    color: oklch(var(--badge-friendly-fg));
+  }
+  .badge-shy {
+    background-color: oklch(var(--badge-shy-bg));
+    color: oklch(var(--badge-shy-fg));
+  }
+  .badge-playful {
+    background-color: oklch(var(--badge-playful-bg));
+    color: oklch(var(--badge-playful-fg));
+  }
+  .badge-grumpy {
+    background-color: oklch(var(--badge-grumpy-bg));
+    color: oklch(var(--badge-grumpy-fg));
+  }
+  .badge-cuddly {
+    background-color: oklch(var(--badge-cuddly-bg));
+    color: oklch(var(--badge-cuddly-fg));
+  }
+  .badge-aloof {
+    background-color: oklch(var(--badge-aloof-bg));
+    color: oklch(var(--badge-aloof-fg));
+  }
+  .badge-feisty {
+    background-color: oklch(var(--badge-feisty-bg));
+    color: oklch(var(--badge-feisty-fg));
+  }
+  .badge-chill {
+    background-color: oklch(var(--badge-chill-bg));
+    color: oklch(var(--badge-chill-fg));
+  }
+
+  /* filter chip active */
+  .chip-active {
+    background-color: oklch(var(--primary));
+    color: oklch(var(--primary-foreground));
+  }
+  .chip-inactive {
+    background-color: oklch(var(--secondary));
+    color: oklch(var(--secondary-foreground));
+  }
+
+  /* per-personality left-accent stripe on diary cards */
+  .card-accent-friendly { border-left: 3px solid oklch(var(--accent-friendly)); }
+  .card-accent-shy       { border-left: 3px solid oklch(var(--accent-shy)); }
+  .card-accent-playful   { border-left: 3px solid oklch(var(--accent-playful)); }
+  .card-accent-grumpy    { border-left: 3px solid oklch(var(--accent-grumpy)); }
+  .card-accent-cuddly    { border-left: 3px solid oklch(var(--accent-cuddly)); }
+  .card-accent-aloof     { border-left: 3px solid oklch(var(--accent-aloof)); }
+  .card-accent-feisty    { border-left: 3px solid oklch(var(--accent-feisty)); }
+  .card-accent-chill     { border-left: 3px solid oklch(var(--accent-chill)); }
+}
